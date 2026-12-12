@@ -1,0 +1,28 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Enumclaw Firewood | Washington</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf4e5;color:#123e34;font:17px/1.5 Arial}header,section,footer{padding:20px 7%;display:flex;align-items:center;justify-content:space-between;gap:20px}b{font:bold 23px Georgia}a,button{display:inline-block;text-decoration:none;background:#b4401f;color:white;border:0;border-radius:6px;padding:14px 22px;font:bold 16px Arial;cursor:pointer}header a{background:#113e34}main{background:#f4dab0 url(land.svg) center bottom/100% 100%;min-height:565px;padding:75px 7%}h1,h2{font:bold clamp(68px,8vw,125px)/.91 Georgia;letter-spacing:-.06em;margin:18px 0}h2{font-size:clamp(42px,4vw,70px)}small{font:bold 12px monospace;letter-spacing:2px}p{max-width:390px}section{padding-block:70px;align-items:flex-start}form{width:53%;display:grid;grid-template-columns:1fr 1fr;gap:16px}label{font:bold 15px Arial}input,textarea,select{display:block;width:100%;padding:13px;margin-top:7px;font:16px Arial;background:#fffcf4;color:inherit;border:1px solid #998e76;border-radius:5px}.wide,form p{grid-column:1/-1}form p{margin:0;font-size:14px;max-width:none}footer{background:#10392f;color:#faf4e5;font-size:14px}@media(max-width:760px){header b{font-size:17px}header a{padding:10px;font-size:14px}main{padding-top:36px;background-size:auto 330px;background-position:87% bottom;background-repeat:no-repeat;min-height:650px}section{display:block;padding-block:35px}form{width:100%;grid-template-columns:1fr}main p{max-width:320px}}
+</style>
+<header><b>▲ Enumclaw Firewood</b><a href="#quote">Get a quote</a></header>
+<main><small>ENUMCLAW • WASHINGTON</small><h1>Enumclaw<br>Firewood</h1><p>From a backyard fire to a winter’s supply.<br>Ask about split firewood by the cord.</p><a href="#quote">Text for pricing &nbsp; ↗</a></main>
+<section id=quote><div><small>FROM THE RAINIER FOOTHILLS</small><h2>Need wood?</h2><p>Text me your questions about wood, prices, or delivery. I’ll get back to you in the same thread.</p><p>For a delivery estimate, include your address and where you’d like the wood dropped. Ask about stacking if you’d like a hand.</p><details><summary>How much is a cord?</summary><p>A full cord is 128 cubic feet of stacked wood. Picture a stack 4 feet high, 4 feet deep and 8 feet long.</p></details></div>
+<form id=f><label>Your name<input name=customer autocomplete=name required></label><label>Mobile number<input name=mobile type=tel autocomplete=tel required></label>
+<label>Quantity<select name=quantity><option>Not sure yet<option>Half cord<option>Full cord<option>2 or more cords</select></label>
+<label>Service<select name=service><option>General question<option>Delivery<option>Delivery and stacking<option>Pickup</select></label>
+<label class=wide>Delivery address (optional)<input name=address placeholder="Street, town and ZIP"></label>
+<label class=wide>Question or order details<textarea name=notes rows=3 placeholder="What’s available? How much for delivery next week?"></textarea></label>
+<button class=wide>Continue to text ↗</button><p id=hint>Review your text and tap Send in your messaging app. Orders are confirmed by reply.</p>
+<div class=wide hidden id=preview><label>Your message<textarea readonly id=msg rows=6></textarea></label><button type=button id=copy>Copy message</button><p id=statusText role=status></p></div></form></section>
+<footer>Enumclaw Firewood <span>Enumclaw, WA</span></footer>
+<script>
+const recipient="";
+const fields=['Name','Mobile','Quantity','Service','Address','Message'];
+if(!recipient){f.querySelector('button').textContent='Preview text';hint.textContent='Private preview only. No receiving number is connected yet.'}
+f.onsubmit=e=>{
+e.preventDefault();
+msg.value=['Hi! I’m interested in Enumclaw Firewood.',...Array.from(new FormData(f).values(),(v,i)=>v.trim()?fields[i]+': '+v.trim():'')].filter(Boolean).join('\n');
+preview.hidden=false;statusText.textContent=recipient?'If Messages doesn’t open, copy this text and send it to '+recipient:'Nothing sent.';
+if(recipient)location.href='sms:'+recipient+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(msg.value)
+};
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(msg.value);statusText.textContent='Copied. Nothing sent by this page.'}catch{msg.select();statusText.textContent='Select Copy on your device.'}};
+f.oninput=()=>preview.hidden=true;
+</script></html>
